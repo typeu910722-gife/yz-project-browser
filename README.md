@@ -2,7 +2,7 @@
 
 把想法，協作為現實。
 
-每個分頁配一個 AI，幫你改網站、小遊戲和工具。
+說一句想做什麼，AI 就在瀏覽器裡把官網、遊戲、美術圖或菜單做好。
 
 - 官網和教學：https://yzpj.yzprojecttw.com
 - 下載 Windows 版：[YZProJect-Setup.exe](https://github.com/typeu910722-gife/yz-project-browser/releases/latest/download/YZProJect-Setup.exe)

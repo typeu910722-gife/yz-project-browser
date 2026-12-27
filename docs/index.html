@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>YZ ProJect 歪計劃瀏覽器</title>
-<meta name="description" content="一個瀏覽器，每個分頁配一個 AI，幫你改網站、小遊戲和工具。免費下載 Windows 版。">
+<meta name="description" content="從零做出官網、遊戲、美術圖和菜單。每個分頁配一個 AI，不用會寫程式。免費下載 Windows 版。">
 <link rel="icon" href="logo.png">
 <style>
 @font-face{font-family:YZTC;src:url(yz-tc.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -96,6 +96,10 @@ dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none;border-ra
 .use{padding:15px 0;border-top:1px solid var(--bd)}.use:first-child{border:0;padding-top:2px}.use h3{display:flex;justify-content:space-between;gap:12px;font-size:17px}.use h3 span{font-weight:500;font-size:15px;color:var(--t2)}
 .br{display:grid;grid-template-columns:4em 1fr 5em;gap:12px;align-items:center;font-size:15px;margin-top:5px}.br i{height:9px;border-radius:9px;background:linear-gradient(var(--c,var(--k)) 0 0) 0/var(--p) 100% no-repeat #e6e1d5}.br b{text-align:right;font-variant-numeric:tabular-nums}.br.lo{--c:#c3271b}.br.lo b{color:#b32014}
 
+.zl{margin-top:8px}.zero{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.8vw,24px);margin-top:28px}.zero h3{font-size:20px;margin-top:16px}.zero p{font-size:15.5px;line-height:1.7;color:var(--t2);margin-top:2px}
+.zp{position:relative;aspect-ratio:4/4.6;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px -18px rgba(35,28,10,.4)}.zp .c b{font-size:14cqw}.zp .c p{color:inherit;font-size:max(5cqw,11px);margin:1.6cqh 0 3cqh;line-height:1.4}.zp .c s{font-size:max(5.4cqw,11px)}.zp .g i{width:15cqw}.zp .g b{font-size:10cqw}.zp .g s{width:32cqw;left:34%;height:9cqh}
+.za{background:radial-gradient(circle at 70% 26%,#ffdf7e 0 13%,transparent 13.4%),linear-gradient(#2b2350,#b2456e 46%,#f08a4b 62%,#1b1730 62.300%)}.za::before,.za::after{content:"";position:absolute;bottom:38%;background:#1b1730}.za::before{left:0;width:46%;height:26%;clip-path:polygon(0 40%,18% 40%,18% 12%,40% 12%,40% 34%,58% 34%,58% 0,78% 0,78% 46%,100% 46%,100% 100%,0 100%)}.za::after{right:0;width:50%;height:17%;clip-path:polygon(0 50%,24% 50%,24% 10%,46% 10%,46% 38%,72% 38%,72% 20%,100% 20%,100% 100%,0 100%)}.za i{position:absolute;inset:62% 0 0;background:repeating-linear-gradient(0deg,transparent 0 9px,#f08a4b55 9px 11px),linear-gradient(90deg,transparent 58%,#ffdf7e66 64% 76%,transparent 82%)}
+.zm{background:var(--yl);container-type:inline-size;display:grid;place-items:center}.zm div{width:72%;height:84%;background:#fffdf6;box-shadow:0 14px 26px -12px #6b4b0088;padding:9cqw 7cqw;display:flex;flex-direction:column;gap:3.4cqw;font-size:max(5cqw,11.5px);line-height:1.4}.zm b{font-size:10.500cqw;font-weight:900;line-height:1.1}.zm u{height:1.6cqw;background:#b5321f;width:34%;margin-bottom:1.500cqw}.zm span{display:flex;justify-content:space-between;border-bottom:1px dotted #b9ad92;padding-bottom:1.4cqw}.zm em{font-style:normal;font-weight:800}
 .team{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(30px,4vw,66px);align-items:center}.team .lead{margin-top:18px}
 .trio{position:relative;display:flex;justify-content:center;align-items:center;gap:clamp(12px,1.8vw,24px);padding:22px 0}
 .trio::before{content:"";position:absolute;inset:16% 0 12%;background:var(--yl);clip-path:polygon(0 22%,100% 0,100% 80%,0 100%)}
@@ -120,7 +124,7 @@ dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none;border-ra
 .end{background:var(--y);margin-top:var(--gap);padding:clamp(56px,5.8vw,84px) 0;text-align:center}.end h2{font-size:clamp(32px,3.9vw,54px);font-weight:900;line-height:1.2}.end .lead,.end .meta{color:#33290a}.end .lead{margin-top:10px}
 .ft{background:var(--k);color:#cfccc4;font-size:15px}.ft .in{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:28px 30px;padding-top:46px;padding-bottom:24px}.ft .brand{color:#fff}.ft .brand small{color:#cfccc4}.ft p{margin-top:14px}.ft h2{font-size:15px;color:#fff;letter-spacing:0;margin-bottom:6px}.ft li a{display:inline-block;padding:5px 0;text-decoration:none}.ft li a:hover{color:var(--y)}.ft .bt{grid-column:1/-1;border-top:1px solid #ffffff1f;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;color:#a8a59c;font-size:14px}
 
-@media(max-width:1000px){.team,.ais .in,.qa .in{grid-template-columns:minmax(0,1fr)}.nd{grid-template-columns:1fr 1fr}.dy{grid-template-columns:1fr 1fr;gap:26px}}
+@media(max-width:1000px){.zero{grid-template-columns:1fr 1fr}.team,.ais .in,.qa .in{grid-template-columns:minmax(0,1fr)}.nd{grid-template-columns:1fr 1fr}.dy{grid-template-columns:1fr 1fr;gap:26px}}
 @media(max-width:860px){.hd nav{display:none}.hd .in{height:66px}.duo{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){h1{font-size:clamp(38px,11.4vw,54px)}.brand{font-size:19px;gap:9px}.brand img{width:40px;height:40px}.hd .brand small{display:none}
 .cta .btn{flex:1 1 150px;padding:0 12px;font-size:16px}
@@ -140,7 +144,7 @@ dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none;border-ra
 <nav aria-label="主選單"><a href="#do">功能介紹</a><a href="#how">如何開始</a><a href="#ai">接哪些 AI</a><a href="#faq">常見問題</a></nav><a class="btn k s" data-dl href="#">免費下載</a></div></header>
 <main id="top">
 <section class="hero"><div class="in tx"><h1>把想法，<br><span class="mk">協作為現實。</span></h1>
-<p class="lead">每個分頁配一個 AI，幫你改網站、小遊戲和工具。</p>
+<p class="lead">從零做出官網、遊戲、美術圖和菜單。每個分頁配一個 AI，不用會寫程式。</p>
 <div class="cta"><a class="btn y" data-dl href="#">下載 Windows 版 <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v9M5 7.500L9 11.500l4-4M3 15.500h12"/></svg></a><button class="btn o" data-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M9.500 7.500l7 4.500-7 4.500z" fill="#fff"/></svg>看 12 秒示範</button></div>
 <p class="meta">免費，約 106 MB，Windows 10、11。<span data-count></span></p></div>
 <div class="show"><div class="in" id="demo">
@@ -158,7 +162,12 @@ dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none;border-ra
 <div class="ct"><button data-d="play" aria-label="暫停示範"></button><button data-d="replay" aria-label="重播示範"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a5.500 5.500 0 101.800-4M5.500 1.500V5.200h3.700"/></svg></button><div class="pr"><i data-d="bar"></i></div><p class="cap" data-d="cap"></p></div>
 <p class="fine">示範用的網站、遊戲和數字都是範例資料</p></div></div></section>
 
-<section class="sec" id="do"><div class="in duo">
+<section class="sec" id="do"><div class="in"><h2>從一句話開始。</h2><p class="lead zl">選要做什麼、做到多精緻，剩下的跟 AI 說。</p><div class="zero">
+<article class="z1"><div class="zp"><div class="v c"><div><b>在雲的高度<br>喝一杯咖啡</b><p>每天早上七點，山上開門</p><s>我要訂位</s></div></div></div><h3>官網</h3><p>單頁到多頁，手機版一起做好，做完可以請 AI 幫你上線。</p></article>
+<article class="z2"><div class="zp"><div class="v g"><b>得分 128</b><i style="--x:18%;--c:#e2483d;--w:-.4s"></i><i style="--x:44%;--c:#f4a11f;--w:-1.1s;--r:52cqh"></i><i style="--x:72%;--c:#8f4fb8;--w:-2.300s;--r:14cqh"></i><s></s><u></u></div></div><h3>遊戲</h3><p>打開就能玩。AI 會自己玩過，確認沒有錯誤。</p></article>
+<article class="z3"><div class="zp za"><i></i></div><h3>美術圖</h3><p>內建免費生圖，在你自己的電腦上畫，不限張數。</p></article>
+<article class="z4"><div class="zp zm"><div><b>老灶海鮮</b><u></u><span>三杯小卷<em>280</em></span><span>鹽烤白蝦<em>320</em></span><span>蛤蜊絲瓜<em>220</em></span><span>薑絲魚湯<em>180</em></span></div></div><h3>菜單</h3><p>A4、A3、三折照尺寸做，直接匯出印刷用的 PDF。</p></article></div></div></section>
+<section class="sec"><div class="in duo">
 <article class="card dk"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M16 4l10 4v7c0 6.500-4.200 11-10 13C10.200 26 6 21.500 6 15V8zM11.500 16l3.200 3.200 6-6.400"/></svg><h2>要跑指令，先問你。</h2><p>AI 說明要做什麼，你按允許才會動。</p>
 <div class="pic"><div class="cmd ok"><b><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.500l4 4 8-9"/></svg>執行完成</b><p>把網站打包，只會動到這個專案。</p><code>npm run build</code></div><div class="cmd q"><b>AI 想執行這個指令</b><p>把網站傳到 Cloudflare，傳完大家都看得到新版。</p><code>npx wrangler pages deploy dist</code><div class="yn"><span>允許</span><span>不允許</span></div></div></div></article>
 <article class="card cr"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 22a11.500 11.500 0 1122 0M16 20l5-7M9 26h14"/></svg><h2>額度還剩多少？</h2><p>每個 AI 用了多少，首頁一次看完。</p>
@@ -168,18 +177,18 @@ dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none;border-ra
 <div class="trio"><figure><div class="pg"><div class="v c"><div><b>在雲的高度<br>喝一杯咖啡</b><p>每天早上七點，山上開門</p><s>我要訂位</s></div></div></div><figcaption>Claude Code<small>正在改標題</small></figcaption></figure><figure><div class="pg"><div class="v g"><b>得分 128</b><i style="--x:18%;--c:#e2483d;--w:-.4s"></i><i style="--x:44%;--c:#f4a11f;--w:-1.1s;--r:52cqh"></i><i style="--x:72%;--c:#8f4fb8;--w:-2.300s;--r:14cqh"></i><s></s><u></u></div></div><figcaption>Codex<small>等你按允許</small></figcaption></figure><figure><div class="pg"><div class="v f"><div><b>一把椅子<br>坐三十年</b><p>台灣櫸木，手工榫接</p></div></div></div><figcaption>Grok Build<small>改好了</small></figcaption></figure></div></div></section>
 
 <section class="sec" id="how"><div class="in"><h2>第一次打開，這樣開始。</h2><p class="tip">安裝時 Windows 如果跳出藍色警告，按「其他資訊」，再按「仍要執行」。原因寫在<a href="#faq">常見問題</a>。</p>
-<div class="dy"><ol><li><button><i>1</i><h3>選一個 AI 幫手</h3><p>會自動找電腦上的 Claude Code、Codex 這些。都沒有的話，貼上任何一家的金鑰。</p></button><div class="mb"><div><img src="f3.webp" width="1200" height="900" loading="lazy" alt="實際畫面：選一個 AI 幫手"></div></div></li><li><button><i>2</i><h3>新增網站頁面</h3><p>輸入名稱和網址，選這一頁要用哪個 AI。小遊戲直接把檔案拖進來。</p></button><div class="mb"><div><img src="f1.webp" width="1200" height="900" loading="lazy" alt="實際畫面：新增網站頁面"></div></div></li><li><button><i>3</i><h3>打開網站，登入帳號</h3><p>按「＋ 子網站」開 GitHub 或 Cloudflare，只有這一頁會是登入狀態。</p></button><div class="mb"><div><img src="f2.webp" width="1200" height="900" loading="lazy" alt="實際畫面：打開網站，登入帳號"></div></div></li><li><button><i>4</i><h3>選資料夾，說你要什麼</h3><p>選好程式資料夾，再說「標題大一點」。改好會自動更新，不喜歡就還原。</p></button><div class="mb"><div><img src="f4.webp" width="1200" height="900" loading="lazy" alt="實際畫面：選資料夾，說你要什麼"></div></div></li><li><button><i>5</i><h3>決定指令要不要跑</h3><p>不准、每次問我、自動允許，每一頁分開設定。一開始是每次問你。</p></button><div class="mb"><div><img src="f5.webp" width="1200" height="900" loading="lazy" alt="實際畫面：決定指令要不要跑"></div></div></li><li><button><i>6</i><h3>回首頁看全部進度</h3><p>作品、技能牆、用量和做過的每一件事，都在同一頁。</p></button><div class="mb"><div><img src="f6.webp" width="1200" height="900" loading="lazy" alt="實際畫面：回首頁看全部進度"></div></div></li></ol><div class="shot"><div><img src="f3.webp" width="1200" height="900" loading="lazy" alt="實際畫面：選一個 AI 幫手"><img src="f1.webp" width="1200" height="900" loading="lazy" alt="實際畫面：新增網站頁面"><img src="f2.webp" width="1200" height="900" loading="lazy" alt="實際畫面：打開網站，登入帳號"><img src="f4.webp" width="1200" height="900" loading="lazy" alt="實際畫面：選資料夾，說你要什麼"><img src="f5.webp" width="1200" height="900" loading="lazy" alt="實際畫面：決定指令要不要跑"><img src="f6.webp" width="1200" height="900" loading="lazy" alt="實際畫面：回首頁看全部進度"></div><p>實際畫面，裡面的網站和數字是範例資料。</p></div></div></div></section>
+<div class="dy"><ol><li><button><i>1</i><h3>選一個 AI 幫手</h3><p>會自動找電腦上的 Claude Code、Codex 這些。都沒有的話，貼上任何一家的金鑰。</p></button><div class="mb"><div><img src="f3.webp" width="1200" height="900" loading="lazy" alt="實際畫面：選一個 AI 幫手"></div></div></li><li><button><i>2</i><h3>從零開始，或加入現有的</h3><p>選官網、遊戲、美術圖或菜單，說一句想做什麼。已經有網站就按「新增網站頁面」。</p></button><div class="mb"><div><img src="f1.webp" width="1200" height="900" loading="lazy" alt="實際畫面：從零開始，或加入現有的"></div></div></li><li><button><i>3</i><h3>打開網站，登入帳號</h3><p>按「＋ 子網站」開 GitHub 或 Cloudflare，只有這一頁會是登入狀態。</p></button><div class="mb"><div><img src="f2.webp" width="1200" height="900" loading="lazy" alt="實際畫面：打開網站，登入帳號"></div></div></li><li><button><i>4</i><h3>選資料夾，說你要什麼</h3><p>選好程式資料夾，再說「標題大一點」。改好會自動更新，不喜歡就還原。</p></button><div class="mb"><div><img src="f4.webp" width="1200" height="900" loading="lazy" alt="實際畫面：選資料夾，說你要什麼"></div></div></li><li><button><i>5</i><h3>決定指令要不要跑</h3><p>不准、每次問我、自動允許，每一頁分開設定。一開始是每次問你。</p></button><div class="mb"><div><img src="f5.webp" width="1200" height="900" loading="lazy" alt="實際畫面：決定指令要不要跑"></div></div></li><li><button><i>6</i><h3>回首頁看全部進度</h3><p>作品、技能牆、用量和做過的每一件事，都在同一頁。</p></button><div class="mb"><div><img src="f6.webp" width="1200" height="900" loading="lazy" alt="實際畫面：回首頁看全部進度"></div></div></li></ol><div class="shot"><div><img src="f3.webp" width="1200" height="900" loading="lazy" alt="實際畫面：選一個 AI 幫手"><img src="f1.webp" width="1200" height="900" loading="lazy" alt="實際畫面：從零開始，或加入現有的"><img src="f2.webp" width="1200" height="900" loading="lazy" alt="實際畫面：打開網站，登入帳號"><img src="f4.webp" width="1200" height="900" loading="lazy" alt="實際畫面：選資料夾，說你要什麼"><img src="f5.webp" width="1200" height="900" loading="lazy" alt="實際畫面：決定指令要不要跑"><img src="f6.webp" width="1200" height="900" loading="lazy" alt="實際畫面：回首頁看全部進度"></div><p>實際畫面，裡面的網站和數字是範例資料。</p></div></div></div></section>
 
 <section class="ais" id="ai"><div class="in"><div><h2>想用哪一家的 AI，<br>你自己選。</h2><p class="lead">瀏覽器免費，AI 的費用由各家向你收。你選哪一家，那一頁的截圖和程式內容就會傳給那一家。金鑰加密存在你自己的電腦。</p></div>
 <ul><li><b>用原本的訂閱</b><p>Claude Code、Codex（GPT）、GitHub Copilot、Grok Build、Cursor、Kimi Code</p></li><li><b>電腦上跑，免費</b><p>Ollama、LM Studio。內容只留在你的電腦裡。</p></li><li><b>用金鑰接入</b><p class="sm">GPT、Muse、Grok、Gemini、NVIDIA、Claude、OpenRouter、DeepSeek、Qwen、Kimi、GLM、MiniMax、Mistral、Groq、Cerebras、SambaNova、Together AI、Fireworks、Hugging Face、Cohere、GitHub Models、Vercel AI Gateway</p></li><li><b>自訂模型</b><p>任何 OpenAI 相容的服務，想加幾個都可以。</p></li></ul></div></section>
 
 <section class="sec"><div class="in"><h2>這些也都做好了。</h2><ul class="nd">
-<li><h3>改壞了可以還原</h3><p>每次修改前先備份，按一下就回到原本的樣子。</p></li>
+<li><h3>改壞了可以還原</h3><p>每次動手前先存一份，圖片和模型都算。按一下就回去，當機也救得回來。</p></li>
 <li><h3>按 Tab 接下一步</h3><p>AI 做完會建議接著做什麼，按 Tab 帶入就能送出。</p></li>
 <li><h3>每頁登入不同帳號</h3><p>GitHub、Cloudflare 開在作品底下，不用登出換帳號。</p></li>
-<li><h3>技能牆</h3><p>貼上你找來的 skill，寫上自己的說明，每個 AI 都能照著做。</p></li>
+<li><h3>技能牆</h3><p>貼上你找來的 skill，或讓 AI 自己去找，你同意才會裝。</p></li>
 <li><h3>直接用你登入的網站</h3><p>Supabase 已經登入，就叫 AI 去做。動手前先給你看它要按哪裡。</p></li>
-<li><h3>小遊戲收藏庫</h3><p>AI 做的網頁遊戲拖進來就能玩，更新後存檔還在。</p></li>
+<li><h3>小遊戲收藏庫</h3><p>別處做的網頁遊戲拖進來就能玩，更新後存檔還在。</p></li>
 </ul></div></section>
 
 <section class="sec qa" id="faq"><div class="in"><h2>常見問題</h2><div>
@@ -188,12 +197,12 @@ dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none;border-ra
 <details><summary>AI 會動到我登入的帳號嗎？<i></i></summary><p>要先經過你允許。AI 想看或操作你開著的 Supabase、GitHub 這些網站時，會先跳出卡片，列出要按哪裡、輸入什麼，你按允許它才會動。密碼和付款欄位它碰不到，會刪除或花錢的動作每次都會問。你允許它看的畫面會傳給你選的那家 AI。另外，如果你允許 AI 執行指令，而你的電腦裡已經登入過 GitHub 這類工具，它就能用那個身分上傳，所以一開始的設定是每一次都先問你。</p></details>
 <details><summary>可以當平常的瀏覽器用嗎？<i></i></summary><p>可以一般上網，記錄、書籤、下載、列印和 Chrome 插件都有，但它是為了開發做的。網路銀行、需要版權保護的影音網站，建議還是用平常的瀏覽器。</p></details>
 <details><summary>Mac 或手機可以用嗎？<i></i></summary><p>目前只有 Windows 10、11 的 64 位元版本。</p></details>
-<details><summary>移除之後資料還在嗎？<i></i></summary><p>從 Windows 的「應用程式」移除即可。頁面、登入狀態和遊戲存檔會留著，重新安裝就會回來。</p></details></div></div></section>
+<details><summary>移除之後資料還在嗎？<i></i></summary><p>從 Windows 的「應用程式」移除即可。下載的畫圖功能和工具會一起刪掉，如果你換過硬碟，那一份要自己刪。頁面、登入狀態和遊戲存檔會留著，重新安裝就會回來。</p></details></div></div></section>
 <section class="end"><div class="in"><h2>想好要做什麼了嗎？</h2><p class="lead">打開瀏覽器，跟 AI 說第一句話。</p><div class="cta"><a class="btn k" data-dl href="#">下載 Windows 版 <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v9M5 7.500L9 11.500l4-4M3 15.500h12"/></svg></a></div><p class="meta" data-count></p></div></section>
 </main>
 <footer class="ft"><div class="in"><div><a class="brand" href="#top"><img src="logo.png" alt="" width="46" height="46">YZ ProJect <small>歪計劃</small></a><p>把想法，協作為現實。</p></div>
 <div><h2>瀏覽器</h2><ul><li><a href="#do">功能介紹</a></li><li><a href="#how">如何開始</a></li><li><a href="#ai">接哪些 AI</a></li><li><a href="#faq">常見問題</a></li></ul></div><div><h2>歪計劃</h2><ul><li><a href="https://yzprojecttw.com">歪計劃官網</a></li><li><a href="https://ezroom.yzprojecttw.com">EZROOM</a></li></ul></div>
-<div class="bt"><span>© 歪計劃 YZ ProJect</span><span>版本 0.8.0</span></div></div></footer>
+<div class="bt"><span>© 歪計劃 YZ ProJect</span><span>版本 0.12.0</span></div></div></footer>
 <dialog class="big" id="big" aria-labelledby="bigh"><div class="hx"><h2 id="bigh">12 秒看完怎麼協作</h2><button class="x" aria-label="關閉"><svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div><div class="slot"></div></dialog>
 <script>
 {
