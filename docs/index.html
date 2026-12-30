@@ -7,7 +7,7 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:url" content="https://yzpj.yzprojecttw.com/">
 <meta property="og:title" content="YZ ProJect 歪計劃瀏覽器"><meta property="og:description" content="從零做出官網、遊戲、美術圖和菜單。每個分頁配一個 AI，不用會寫程式。">
 <meta property="og:image" content="https://yzpj.yzprojecttw.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "YZ ProJect（歪計劃）瀏覽器", "alternateName": ["YZ ProJect", "歪計劃"], "url": "https://yzpj.yzprojecttw.com/", "description": "從零做出官網、遊戲、美術圖和菜單的 AI 瀏覽器。", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "DeveloperApplication", "softwareVersion": "0.13.2", "inLanguage": "zh-Hant", "downloadUrl": "https://github.com/typeu910722-gife/yz-project-browser/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "YZ ProJect（歪計劃）瀏覽器", "alternateName": ["YZ ProJect", "歪計劃"], "url": "https://yzpj.yzprojecttw.com/", "description": "從零做出官網、遊戲、美術圖和菜單的 AI 瀏覽器。", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "DeveloperApplication", "softwareVersion": "0.15.2", "inLanguage": "zh-Hant", "downloadUrl": "https://github.com/typeu910722-gife/yz-project-browser/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}}</script>
 <style>
 @font-face{font-family:YZTC;src:url(yz-tc.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:YZIN;src:url(yz-inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -202,12 +202,16 @@ dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none;border-ra
 <li><h3>技能牆</h3><p>貼上你找來的 skill，或讓 AI 自己去找，你同意才會裝。</p></li>
 <li><h3>直接用你登入的網站</h3><p>Supabase 已經登入，就叫 AI 去做。動手前先給你看它要按哪裡。</p></li>
 <li><h3>小遊戲收藏庫</h3><p>別處做的網頁遊戲拖進來就能玩，更新後存檔還在。</p></li>
+<li><h3>影片發到四個平台</h3><p>試用中。AI 替 YouTube、TikTok、IG、脆各寫一份文案，照你排的時間發布，再回去看成效。</p></li>
+<li><h3>留言先擬好回覆</h3><p>試用中。AI 收好新留言並擬稿，你看過、勾選了才會送出。</p></li>
+<li><h3>存在哪顆硬碟，自己選</h3><p>作品、備份和下載可以分開放，也能整批搬過去。</p></li>
 </ul></div></section>
 
 <section class="sec qa" id="faq"><div class="in"><h2>常見問題</h2><div>
 <details open><summary>為什麼 Windows 會跳出警告？<i></i></summary><p>因為程式還沒有購買數位簽章，Windows 認不出發行者，新的程式都會這樣。請確認你是從這個網站下載的，再按「其他資訊」和「仍要執行」。</p></details>
 <details><summary>要付費嗎？<i></i></summary><p>瀏覽器免費。AI 用你自己的訂閱或金鑰，費用由各家向你收。用 Ollama 或 LM Studio 在自己的電腦上跑，就不用付費。</p></details>
-<details><summary>AI 會動到我登入的帳號嗎？<i></i></summary><p>要先經過你允許。AI 想看或操作你開著的 Supabase、GitHub 這些網站時，會先跳出卡片，列出要按哪裡、輸入什麼，你按允許它才會動。密碼和付款欄位它碰不到，會刪除或花錢的動作每次都會問。你允許它看的畫面會傳給你選的那家 AI。另外，如果你允許 AI 執行指令，而你的電腦裡已經登入過 GitHub 這類工具，它就能用那個身分上傳，所以一開始的設定是每一次都先問你。</p></details>
+<details><summary>AI 會動到我登入的帳號嗎？<i></i></summary><p>要先經過你允許。AI 想看或操作你開著的 Supabase、GitHub 這些網站時，會先跳出卡片，列出要按哪裡、輸入什麼，你按允許它才會動。你也可以對一個頁面選「一律允許」，之後一般的操作就不再問，隨時能改回來。密碼和付款欄位它碰不到，會刪除或花錢的動作每次都會問。你允許它看的畫面會傳給你選的那家 AI。另外，如果你允許 AI 執行指令，而你的電腦裡已經登入過 GitHub 這類工具，它就能用那個身分上傳，所以一開始的設定是每一次都先問你。</p></details>
+<details><summary>用影片工具發布，帳號會不會有事？<i></i></summary><p>有可能。AI 是在網站上幫你點、幫你填，不是用平台提供的正式連接，IG、脆和 TikTok 的規定不允許沒經過同意的自動操作，帳號可能被限制或停用。請先用小帳號試。平台要驗證碼或說帳號有異常時，AI 會停下來，不會繞過。</p></details>
 <details><summary>可以當平常的瀏覽器用嗎？<i></i></summary><p>可以一般上網，記錄、書籤、下載、列印和 Chrome 插件都有，但它是為了開發做的。網路銀行、需要版權保護的影音網站，建議還是用平常的瀏覽器。</p></details>
 <details><summary>Mac 或手機可以用嗎？<i></i></summary><p>目前只有 Windows 10、11 的 64 位元版本。</p></details>
 <details><summary>移除之後資料還在嗎？<i></i></summary><p>從 Windows 的「應用程式」移除即可。下載的畫圖功能和工具會一起刪掉，如果你換過硬碟，那一份要自己刪。頁面、登入狀態和遊戲存檔會留著，重新安裝就會回來。</p></details></div></div></section>
@@ -215,7 +219,7 @@ dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none;border-ra
 </main>
 <footer class="ft"><div class="in"><div><a class="brand" href="#top"><img src="logo.png" alt="" width="46" height="46">YZ ProJect <small>歪計劃</small></a><p>把想法，協作為現實。</p></div>
 <div><h2>瀏覽器</h2><ul><li><a href="#do">功能介紹</a></li><li><a href="#how">如何開始</a></li><li><a href="#ai">接哪些 AI</a></li><li><a href="#faq">常見問題</a></li><li><a href="privacy.html">隱私權說明</a></li></ul></div><div><h2>歪計劃</h2><ul><li><a href="https://yzprojecttw.com">歪計劃官網</a></li><li><a href="https://ezroom.yzprojecttw.com">EZROOM</a></li></ul></div>
-<div class="bt"><span>© 歪計劃 YZ ProJect</span><span>版本 0.13.2</span></div></div></footer>
+<div class="bt"><span>© 歪計劃 YZ ProJect</span><span>版本 0.15.2</span></div></div></footer>
 <dialog class="big" id="big" aria-labelledby="bigh"><div class="hx"><h2 id="bigh">12 秒看完怎麼協作</h2><button class="x" aria-label="關閉"><svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div><div class="slot"></div></dialog>
 <script>
 {
