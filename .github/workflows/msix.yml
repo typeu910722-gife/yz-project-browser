@@ -1,0 +1,24 @@
+# 做成微軟商店要的安裝檔，並在真的 Windows 上測一次
+name: store-build
+on:
+  push:
+    branches: [store-build]
+permissions:
+  contents: write
+jobs:
+  msix:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          cat parts/part-* > pkg.tar.xz && sha256sum -c parts/SHA256 && mkdir pkg && tar -xJf pkg.tar.xz -C pkg && ls pkg
+      - shell: pwsh
+        run: ./test/run.ps1
+      - shell: bash
+        if: always()
+        run: |
+          mkdir -p /tmp/o && cp -r out /tmp/o/ && ([ -f YZProJect.msix ] && split -b 40M -d YZProJect.msix /tmp/o/msix- && sha256sum YZProJect.msix > /tmp/o/SHA256 || true)
+          cd /tmp/o && git init -q && git checkout -q -b store-out && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm out
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" store-out

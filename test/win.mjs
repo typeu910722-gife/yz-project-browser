@@ -1,0 +1,35 @@
+// 在真的 Windows 上，用安裝好的商店版從頭到尾走一次
+import {spawn,execSync} from 'child_process';import fs from 'fs';import http from 'http';import path from 'path';
+const L=process.env.LOCALAPPDATA,PFN=process.env.PFN,ALIAS=path.join(L,'Microsoft','WindowsApps','yzproject.exe'),HOME=path.join(L,'Packages',PFN,'LocalCache','YZProJect');
+const sl=ms=>new Promise(r=>setTimeout(r,ms));let bad=0;const ok=(n,v,x='')=>{if(!v)bad++;console.log(v?'PASS':'FAIL',n,String(x).slice(0,600))};
+const shot=n=>{try{execSync(`powershell -NoProfile -File test\\shot.ps1 out\\${n}.png`)}catch(e){console.log('shot',e.message)}};
+// 假的 AI 服務：先看網頁，再回話
+const LOG=[];http.createServer((q,s)=>{s.setHeader('content-type','text/html');s.end('<title>Dash</title><h1>Dash board</h1><button>Run</button>')}).listen(7795);
+http.createServer((q,s)=>{let b='';q.on('data',d=>b+=d);q.on('end',()=>{if(!/messages/.test(q.url)||/count_tokens/.test(q.url)){s.setHeader('content-type','application/json');return s.end('{"input_tokens":5}')}const j=JSON.parse(b),names=(j.tools||[]).map(t=>t.name);const last=JSON.stringify(j.messages.at(-1).content);if(names.length)LOG.push({names,last,model:j.model});const a=names.includes('mcp__toybox__tab_look')&&!/tool_result/.test(last);s.writeHead(200,{'content-type':'text/event-stream'});const ev=(t,d)=>s.write(`event: ${t}\ndata: ${JSON.stringify({type:t,...d})}\n\n`);ev('message_start',{message:{id:'m'+Math.random(),type:'message',role:'assistant',model:j.model,content:[],stop_reason:null,usage:{input_tokens:5,output_tokens:1}}});
+if(a){ev('content_block_start',{index:0,content_block:{type:'tool_use',id:'toolu_'+Math.random().toString(36).slice(2),name:'mcp__toybox__tab_look',input:{}}});ev('content_block_delta',{index:0,delta:{type:'input_json_delta',partial_json:'{"tab":"Supabase"}'}})}else{ev('content_block_start',{index:0,content_block:{type:'text',text:''}});ev('content_block_delta',{index:0,delta:{type:'text_delta',text:'看到了。\n\n【下一步】幫我按執行'}})}
+ev('content_block_stop',{index:0});ev('message_delta',{delta:{stop_reason:a?'tool_use':'end_turn',stop_sequence:null},usage:{output_tokens:20}});ev('message_stop',{});s.end()})}).listen(7798);
+const env={...process.env,ANTHROPIC_BASE_URL:'http://127.0.0.1:7798',ANTHROPIC_API_KEY:'x'};
+let ws,seq=0,wait=new Map();
+async function open(){spawn(ALIAS,['--remote-debugging-port=9333'],{env,detached:true,stdio:'ignore'}).unref();
+ for(let i=0;i<80;i++){await sl(500);try{const t=(await (await fetch('http://127.0.0.1:9333/json')).json()).find(t=>/ui\.html/.test(t.url));if(t){ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});ws.onmessage=m=>{const d=JSON.parse(m.data);wait.get(d.id)?.(d);wait.delete(d.id)};await sl(2500);return true}}catch{}}return false}
+const J=x=>new Promise((r,j)=>{const id=++seq;const t=setTimeout(()=>j(new Error('timeout '+x.slice(0,80))),60000);wait.set(id,d=>{clearTimeout(t);d.result?.exceptionDetails?j(new Error(JSON.stringify(d.result.exceptionDetails).slice(0,400))):r(d.result?.result?.value)});ws.send(JSON.stringify({id,method:'Runtime.evaluate',params:{expression:x,awaitPromise:true,returnByValue:true}}))});
+const call=(n,...a)=>J(`api.call(${JSON.stringify(n)},...${JSON.stringify(a)})`);
+const alive=()=>{try{return +execSync('powershell -NoProfile -Command "@(Get-Process YZProJect -ErrorAction SilentlyContinue).Count"').toString()}catch{return -1}};
+const quit=async()=>{execSync('powershell -NoProfile -Command "Get-Process YZProJect -ErrorAction SilentlyContinue | ? MainWindowHandle -ne 0 | % { [void]$_.CloseMainWindow() }"');for(let i=0;i<30;i++){await sl(500);if(!alive())return true}execSync('taskkill /f /im YZProJect.exe');return false};
+try{
+ ok('opens by name',await open());ok('data in real folder',fs.existsSync(path.join(HOME,'settings.json'))||fs.existsSync(path.join(HOME,'library')),HOME);
+ console.log('UA',await J('navigator.userAgent'));shot('1-first');
+ await call('setConf','welcomed',true);await J("document.querySelector('#wiz')?.close()");
+ const pl=JSON.stringify(await call('places'));ok('places use real folder',/LocalCache\\\\YZProJect/.test(pl)&&!/YZProJectData/.test(pl),pl);
+ await call('aiSave','xai',{key:'SECRETKEY1',model:'m'});await sl(1500);let t=fs.readFileSync(path.join(HOME,'settings.json'),'utf8');ok('key encrypted by Windows',!/SECRETKEY1/.test(t)&&!!JSON.parse(t).ai.xai.key);
+ await call('newPage','Y','http://127.0.0.1:7795/','site','claude');await sl(1500);await call('addSub','Supabase','http://127.0.0.1:7795/d');await sl(1500);await call('panel','ai');await call('setModel','sonnet','Sonnet');
+ await call('ask','看一下','');let seen=false;for(let i=0;i<300;i++){if(await J(`!!document.querySelector('.cmd.ask')`)){if(!seen){seen=true;await sl(1500);shot('2-ask')}await J(`document.querySelector('.cmd.ask .main')?.click()`)}if(seen&&/Dash board/.test(LOG.at(-1)?.last||''))break;await sl(300)}
+ ok('real Claude Code found and asked',seen,await J(`document.querySelector('#aibox, #ai, #panel, body').innerText`).catch(()=>''));ok('Claude Code read the page through the browser',/Dash board/.test(LOG.at(-1)?.last||''),LOG.at(-1)?.last);await sl(3500);shot('3-done');
+ // 外面的 AI 連進來
+ const r=await call('connect','claude',true);ok('connect writes config',r===true,r);const c=JSON.parse(fs.readFileSync(path.join(process.env.USERPROFILE,'.claude.json'),'utf8')).mcpServers.toybox;ok('config uses stable name',/WindowsApps\\yzproject\.exe$/i.test(c.command)&&/bridge-start\.js$/.test(c.args[0]),JSON.stringify(c));
+ const mcp=await new Promise(res=>{const p=spawn(c.command,c.args,{env:{...process.env,...c.env}});let o='',e='';p.stdout.on('data',d=>{o+=d});p.stderr.on('data',d=>{e+=d});p.on('error',x=>{e+=x.message});const w=m=>p.stdin.write(JSON.stringify({jsonrpc:'2.0',...m})+'\n');w({id:1,method:'initialize',params:{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'t',version:'1'}}});setTimeout(()=>w({id:2,method:'tools/list'}),1500);setTimeout(()=>w({id:3,method:'tools/call',params:{name:process.env.LISTTOOL,arguments:{}}}),2500);setTimeout(()=>{p.kill();res(o+'\nERR '+e)},9000)});ok('outside AI can talk to it',/"id":3,"result"/.test(mcp)&&!/isError":true/.test(mcp),mcp.slice(-500));
+ await J(`navigator.clipboard?.writeText('x').catch(()=>0)`).catch(()=>{});ok('closes by itself',await quit());
+ ok('opens again',await open());ok('key still readable',(await call('aiList')).find(p=>p.id==='xai').hasKey);ok('page still there',/Y/.test(await J(`document.body.innerText`)));shot('4-again');
+ const before=execSync('powershell -NoProfile -Command "(Get-Process YZProJect | sort StartTime | select -First 1).Id"').toString().trim();call('restart').catch(()=>{});await sl(9000);const after=execSync('powershell -NoProfile -Command "(Get-Process YZProJect -ErrorAction SilentlyContinue | sort StartTime | select -First 1).Id"').toString().trim();ok('restart button',after&&after!==before,before+' -> '+after);shot('5-restart');await quit();
+}catch(e){bad++;console.log('CRASH',e.stack);shot('crash')}
+console.log('RESULT',bad?`${bad} bad`:'all good');process.exit(0);
