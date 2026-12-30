@@ -1,0 +1,21 @@
+# 安裝檔分段推到 installer 分支，這裡合起來做成發行版本
+name: release
+on:
+  push:
+    branches: [installer]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 合併、核對、發布
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat parts/part-* > YZProJect-Setup.exe
+          sha256sum -c parts/SHA256
+          V=$(cat parts/VERSION)
+          gh release create "v$V" YZProJect-Setup.exe --target main --title "YZ ProJect $V" --notes-file parts/NOTES.md
